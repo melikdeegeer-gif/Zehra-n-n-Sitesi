@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Senin İçin</title>
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: black;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+}
+
+.screen {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.active {
+    display: flex;
+}
+
+.pulse {
+    animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.7; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    margin-top: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    background: white;
+    color: black;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+#textBox {
+    max-width: 600px;
+    padding: 20px;
+    text-align: left;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 1 -->
+<div id="startScreen" class="screen active" onclick="goStep('password1')">
+    <div class="pulse" style="font-size:80px;">🤍</div>
+    <div class="pulse" style="margin-top:10px;">Tıkla</div>
+</div>
+
+<!-- 2 -->
+<div id="password1" class="screen">
+    <h2>ŞİFRE GİR</h2>
+    <p>TUTTUĞUMUZ TAKIMIN TARİHİ?</p>
+    <input id="pass1" type="password" placeholder="Şifre">
+    <button onclick="checkPass1()">Giriş</button>
+</div>
+
+<!-- 3 -->
+<div id="password2" class="screen">
+    <h2>En sevdiğin içecek?</h2>
+    <p>Şifre ipucu:K yerine C ile yaz</p>
+    <input id="pass2" type="text" placeholder="Cevap">
+    <button onclick="checkPass2()">Giriş</button>
+</div>
+
+<!-- 4 -->
+<div id="americanoScreen" class="screen">
+    <h2>Benim de artık en sevdiğim içecek americano ☕</h2>
+</div>
+
+<!-- 5 -->
+<div id="heartScreen" class="screen" onclick="goStep('finalText')">
+    <div class="pulse" style="font-size:90px;">🤍</div>
+    <div class="pulse" style="margin-top:10px;">Tıkla</div>
+</div>
+
+<!-- 6 -->
+<div id="finalText" class="screen">
+    <div id="textBox">
+        <h2>Bu sadece sana özel Zehra🤍</h2>
+        <br>
+        Bana karşı hislerini kaybetmiş olabilirsin, beni unutabilirsin ama şunu unutma ki ben seni gelip geçen biri gibi sevmedim hayatımın merkezine koydum seni gece aklıma düşen şarkılarda kendimi bulduğum biri gibi sevdim seni belki senin için gelip geçen bir dönemdim ama senin benim için öyle olmadığın kesin buna daha fazla nasıl dayanacam inan hiç bilmiyorum ama sen benim için yarım kalan bir hikaye olarak kaldın çok zor inanki mesele seni unutmak değil ki ben ilk kez bu kadar temiz sevdim insan ilk defa hissettiği bir duyguları nereye gömer ki insan bazen kendisini paramparça eden insanı hala sevmeye devam ediyor bende öyle yaptım sana kızmıyorum kin de tutmuyorum sana bir insan seni kaybetmekten korkmuyorsa sen ne kadar seversen sev o hikaye zaten başta yarım kalıyor. Hayatıma girip hayatimi bambaşka seviyeye getirdigin icin daha önce hissetmedigim duyguları hissettiğim için sana teşekkür ederim 50 yılda geçse seni böyle hatirlicam ayrılık sonrası yaşadıklarımizla değil. İyi ki varsın.
+    </div>
+</div>
+
+<script>
+
+function goStep(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function checkPass1() {
+    let v = document.getElementById("pass1").value;
+
+    if(v === "1907") {
+        goStep("password2");
+    } else {
+        alert("Asla yanlış giriceğini tahmin etmezdim😂");
+    }
+}
+
+function checkPass2() {
+    let v = document.getElementById("pass2").value.toLowerCase();
+
+    if(v === "americano") {
+
+        goStep("americanoScreen");
+
+        setTimeout(() => {
+            goStep("heartScreen");
+        }, 5000);
+
+    } else {
+        alert("'Americano' yaz");
+    }
+}
+
+</script>
+
+</body>
+</html>
